@@ -17,8 +17,10 @@ public class FeignClientConfig {
             var attrs = RequestContextHolder.getRequestAttributes();
             if (attrs instanceof ServletRequestAttributes servletAttrs) {
                 HttpServletRequest request = servletAttrs.getRequest();
+                //Reads the incoming request token:
                 String auth = request.getHeader("Authorization");
                 if (auth != null) {
+                    //Adds it to the Feign request:
                     requestTemplate.header("Authorization", auth);
                 }
             }

@@ -109,7 +109,7 @@ public class OrderService implements OrderServiceInterface {
 
         Map<String, Object> wrapper = customerClient.getByKeycloakId(keycloakId);
         if (wrapper == null || wrapper.isEmpty())
-            throw new RuntimeException("Customer not found for keycloakId=" + keycloakId);
+            throw new RuntimeException("Customer not found for keycloakId :" + keycloakId);
 
         Object dataObj = wrapper.get("data");
         if (!(dataObj instanceof Map<?, ?> data)) throw new RuntimeException("Invalid customer response");
